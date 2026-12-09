@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111312">
+  <title>Form &amp; Foundry — Train with intention</title>
+  <meta name="description" content="Explore the gym floor, learn how to use the equipment, and keep your training progress in one place.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#home" aria-label="Form and Foundry home">
+      <span class="brand-mark" aria-hidden="true">F<span>+</span></span>
+      <span>FORM <span class="brand-light">&amp; FOUNDRY</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Open navigation">
+      <span></span><span></span>
+    </button>
+    <nav class="primary-nav" id="primary-nav" aria-label="Main navigation">
+      <a href="#equipment">The floor</a>
+      <a href="#movement">Movement guide</a>
+      <a href="#register">Membership</a>
+      <a href="#tracker">Workout log</a>
+    </nav>
+    <a class="header-cta" href="#register">Join the gym <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> YOUR SPACE TO GET STRONGER</p>
+        <h1>Train with<br><span>intention.</span></h1>
+        <p class="hero-description">Good training starts with knowing your tools. Explore the floor, learn your movement, and make every rep count.</p>
+        <div class="hero-actions">
+          <a class="button button-lime" href="#equipment">Explore the floor <span aria-hidden="true">↓</span></a>
+          <a class="text-link" href="#movement">See how it works <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-proof">
+          <div class="proof-avatars" aria-hidden="true"><span>J</span><span>M</span><span>A</span></div>
+          <p><strong>Built around your progress</strong><br>One place for your training journey</p>
+        </div>
+      </div>
+      <div class="hero-visual" aria-label="Modern gym interior">
+        <div class="hero-image"></div>
+        <div class="hero-image-shade"></div>
+        <div class="hero-stamp"><span>MOVE<br>BETTER</span><b aria-hidden="true">↗</b></div>
+        <div class="hero-caption"><span class="caption-dot"></span> THE FLOOR IS YOURS <span>01 / 03</span></div>
+        <div class="hero-side-note">STRENGTH · CONDITIONING · RECOVERY</div>
+      </div>
+      <div class="hero-bottom">
+        <span>01 / BUILT FOR EVERY BODY</span>
+        <span>SCROLL TO EXPLORE <b aria-hidden="true">↓</b></span>
+      </div>
+    </section>
+
+    <section class="equipment-section section-pad" id="equipment">
+      <div class="section-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> KNOW YOUR TOOLS</p>
+          <h2>Explore the <span>floor.</span></h2>
+        </div>
+        <p class="section-intro">From first warm-up to final set, find the right equipment and learn what it does.</p>
+      </div>
+      <div class="equipment-controls">
+        <label class="search-box">
+          <span class="sr-only">Search equipment</span>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+          <input id="equipment-search" type="search" placeholder="Search equipment..." autocomplete="off">
+        </label>
+        <div class="category-filters" role="group" aria-label="Filter equipment by category">
+          <button class="filter-chip is-active" type="button" data-category="all" aria-pressed="true">All equipment</button>
+          <button class="filter-chip" type="button" data-category="strength" aria-pressed="false">Strength</button>
+          <button class="filter-chip" type="button" data-category="cardio" aria-pressed="false">Cardio</button>
+          <button class="filter-chip" type="button" data-category="free-weights" aria-pressed="false">Free weights</button>
+        </div>
+      </div>
+      <div class="equipment-meta"><span id="equipment-count">12 pieces of equipment</span><span>STARTER FLOOR LIST <span class="meta-star">✳</span></span></div>
+      <div class="equipment-grid" id="equipment-grid" aria-live="polite"></div>
+      <p class="empty-state" id="equipment-empty" hidden>No equipment matches that search. Try another name or category.</p>
+    </section>
+
+    <section class="movement-section" id="movement">
+      <div class="movement-inner section-pad">
+        <div class="movement-copy">
+          <p class="eyebrow eyebrow-dark"><span class="eyebrow-line"></span> FORM FIRST</p>
+          <h2>Move well.<br><span>Lift with confidence.</span></h2>
+          <p class="movement-intro">Not sure where to start? Pick a movement for a quick visual walkthrough and a few form cues to take into your next set.</p>
+          <label class="select-label" for="exercise-select">CHOOSE A MOVEMENT</label>
+          <div class="select-wrap">
+            <select id="exercise-select">
+              <option value="squat">Barbell back squat</option>
+              <option value="pulldown">Lat pulldown</option>
+              <option value="chest-press">Machine chest press</option>
+              <option value="leg-press">Leg press</option>
+            </select>
+            <span aria-hidden="true">⌄</span>
+          </div>
+          <ol class="form-cues" id="form-cues">
+            <li><span>01</span><p>Set your feet about shoulder-width apart and brace your core.</p></li>
+            <li><span>02</span><p>Send your hips back and bend your knees, keeping your chest lifted.</p></li>
+            <li><span>03</span><p>Drive through your whole foot to stand tall. Keep the movement controlled.</p></li>
+          </ol>
+          <p class="safety-note"><span aria-hidden="true">✳</span> Start light, use a comfortable range, and ask a coach if you need help.</p>
+        </div>
+        <div class="movement-demo">
+          <div class="demo-topline"><span><span class="live-dot"></span> MOVEMENT PREVIEW</span><span>REPEAT LOOP</span></div>
+          <div class="demo-stage" id="demo-stage" data-movement="squat">
+            <div class="stage-label stage-label-left">START</div>
+            <div class="stage-label stage-label-right">CONTROL</div>
+            <div class="floor-line"></div>
+            <svg class="exercise-figure" viewBox="0 0 340 350" role="img" aria-labelledby="figure-title figure-desc">
+              <title id="figure-title">Animated exercise demonstration</title>
+              <desc id="figure-desc">A line illustration repeats a controlled squat movement.</desc>
+              <g class="figure-shadow"><ellipse cx="172" cy="320" rx="92" ry="12"></ellipse></g>
+              <g class="figure-main">
+                <circle class="figure-head" cx="173" cy="62" r="22"></circle>
+                <path class="figure-torso" d="M151 91 Q173 82 195 91 L209 177 Q174 194 138 177 Z"></path>
+                <g class="figure-arms">
+                  <path d="M151 101 125 156 99 181"></path>
+                  <path d="M195 101 221 156 247 181"></path>
+                  <path d="M98 181h22M246 181h22"></path>
+                </g>
+                <g class="figure-legs">
+                  <path class="leg-left" d="M145 179 143 242 117 301"></path>
+                  <path class="leg-right" d="M199 179 201 242 227 301"></path>
+                  <path d="M116 301h-28M228 301h28"></path>
+                </g>
+                <g class="figure-equipment">
+                  <path d="M96 109v16M86 113v8M250 109v16M260 113v8M96 117h154"></path>
+                  <circle cx="96" cy="117" r="8"></circle><circle cx="250" cy="117" r="8"></circle>
+                </g>
+              </g>
+            </svg>
+            <div class="demo-caption"><span id="demo-exercise-name">BARBELL BACK SQUAT</span><span class="demo-play" aria-hidden="true">↻</span></div>
+          </div>
+          <div class="demo-footer"><span>ILLUSTRATIVE GUIDE</span><span>01 — 03</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="registration-section section-pad" id="register">
+      <div class="registration-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> YOUR NEXT CHAPTER</p>
+          <h2>Make room<br>for <span>stronger.</span></h2>
+        </div>
+        <p class="section-intro">Tell us a little about yourself and the membership you’re interested in. We’ll help you find a good fit.</p>
+      </div>
+      <div class="registration-layout">
+        <div class="registration-note">
+          <span class="note-number">01 — 03</span>
+          <h3>A gym that<br>moves with you.</h3>
+          <p>Whether you’re getting started or ready for a new routine, take the first step and we’ll help with the rest.</p>
+          <div class="registration-perks">
+            <p><span aria-hidden="true">✳</span> Flexible membership options</p>
+            <p><span aria-hidden="true">✳</span> A welcoming space to train</p>
+            <p><span aria-hidden="true">✳</span> Support to find your rhythm</p>
+          </div>
+        </div>
+        <form class="registration-form" id="registration-form">
+          <div class="registration-form-heading">
+            <div><span class="card-kicker">LET’S GET YOU STARTED</span><h3>Membership registration</h3></div>
+            <span class="card-icon" aria-hidden="true">↗</span>
+          </div>
+          <div class="registration-fields">
+            <div class="registration-field">
+              <label for="member-name">Full name</label>
+              <input id="member-name" name="name" type="text" autocomplete="name" placeholder="Your name" maxlength="100" required>
+            </div>
+            <div class="registration-field">
+              <label for="member-email">Email address</label>
+              <input id="member-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required>
+            </div>
+            <div class="registration-field">
+              <label for="member-phone">Phone number <span>(optional)</span></label>
+              <input id="member-phone" name="phone" type="tel" autocomplete="tel" placeholder="04xx xxx xxx" maxlength="30">
+            </div>
+            <div class="registration-field">
+              <label for="membership-type">Membership interest</label>
+              <select id="membership-type" name="membership" required>
+                <option value="" disabled selected>Select an option</option>
+                <option value="standard">Standard membership</option>
+                <option value="student">Student membership</option>
+                <option value="casual">Casual / short-term access</option>
+              </select>
+            </div>
+            <div class="registration-field registration-field-wide">
+              <label for="member-start-date">Preferred start date</label>
+              <input id="member-start-date" name="startDate" type="date" required>
+            </div>
+          </div>
+          <label class="consent-check" for="member-consent">
+            <input id="member-consent" name="consent" type="checkbox" required>
+            <span>I agree to be contacted about my membership registration.</span>
+          </label>
+          <button class="button button-lime registration-submit" type="submit">Continue registration <span aria-hidden="true">↗</span></button>
+          <p class="registration-feedback" id="registration-feedback" role="status" aria-live="polite"></p>
+          <p class="registration-privacy">Your details are saved in the gym’s private registration file. Only the owner dashboard exposes registrations; do not enter payment or sensitive health information here.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="tracker-section section-pad" id="tracker">
+      <div class="tracker-heading">
+        <div>
+          <p class="eyebrow"><span class="eyebrow-line"></span> SMALL WINS ADD UP</p>
+          <h2>Your work.<br><span>Your progress.</span></h2>
+        </div>
+        <p class="section-intro">Log a set after training and see how your numbers change over time. Your log stays on this device.</p>
+      </div>
+      <div class="tracker-layout">
+        <form class="log-card" id="workout-form">
+          <div class="card-heading"><div><span class="card-kicker">ADD TO YOUR LOG</span><h3>Log a workout</h3></div><span class="card-icon" aria-hidden="true">＋</span></div>
+          <label for="log-exercise">Exercise</label>
+          <select id="log-exercise" name="exercise" required>
+            <option value="Barbell back squat">Barbell back squat</option>
+            <option value="Lat pulldown">Lat pulldown</option>
+            <option value="Machine chest press">Machine chest press</option>
+            <option value="Leg press">Leg press</option>
+            <option value="Seated cable row">Seated cable row</option>
+            <option value="Dumbbell bench press">Dumbbell bench press</option>
+            <option value="Other">Other exercise</option>
+          </select>
+          <div class="form-row">
+            <div><label for="log-weight">Weight <span>(kg)</span></label><input id="log-weight" name="weight" type="number" min="0" max="1000" step="0.5" placeholder="e.g. 40" required></div>
+            <div><label for="log-reps">Reps</label><input id="log-reps" name="reps" type="number" min="1" max="500" step="1" placeholder="e.g. 10" required></div>
+          </div>
+          <div class="form-row form-row-bottom">
+            <div><label for="log-sets">Sets</label><input id="log-sets" name="sets" type="number" min="1" max="100" step="1" value="3" required></div>
+            <div><label for="log-date">Date</label><input id="log-date" name="date" type="date" required></div>
+          </div>
+          <button class="button button-lime submit-log" type="submit">Save workout <span aria-hidden="true">↗</span></button>
+          <p class="form-feedback" id="form-feedback" role="status" aria-live="polite"></p>
+        </form>
+
+        <div class="history-panel">
+          <div class="history-top">
+            <div><span class="card-kicker">THE NUMBERS THAT MATTER</span><h3>Training history</h3></div>
+            <label class="history-filter"><span class="sr-only">Filter workout history by exercise</span>
+              <select id="history-filter"><option value="all">All exercises</option></select>
+            </label>
+          </div>
+          <div class="stats-row">
+            <div class="stat-card"><span>SESSIONS LOGGED</span><strong id="session-count">0</strong><small>and counting</small></div>
+            <div class="stat-card"><span>TOP WEIGHT</span><strong id="top-weight">—</strong><small id="top-weight-exercise">log your first set</small></div>
+            <div class="stat-card"><span>LATEST SET</span><strong id="latest-set">—</strong><small id="latest-date">waiting on you</small></div>
+          </div>
+          <div class="history-table-wrap">
+            <table class="history-table">
+              <thead><tr><th>EXERCISE</th><th>DATE</th><th>WEIGHT</th><th>SETS × REPS</th><th><span class="sr-only">Delete entry</span></th></tr></thead>
+              <tbody id="history-body"></tbody>
+            </table>
+            <div class="history-empty" id="history-empty"><span class="empty-icon" aria-hidden="true">↗</span><strong>Your first rep starts here.</strong><p>Log a workout to see your progress show up here.</p></div>
+          </div>
+          <p class="storage-note"><span aria-hidden="true">◈</span> Your workout entries are saved locally in this browser.</p>
+        </div>
+      </div>
+    </section>
+  <section class="owner-section section-pad" id="owner">
+    <div class="owner-heading">
+      <p class="eyebrow"><span class="eyebrow-line"></span> GYM OWNER</p>
+      <h2>Registration <span>dashboard.</span></h2>
+      <p class="section-intro">Sign in to review membership registrations and download the CSV export.</p>
+    </div>
+    <div class="owner-card">
+      <form class="owner-login-form" id="owner-login-form">
+        <label for="owner-password">Owner password</label>
+        <div class="owner-login-fields">
+          <input id="owner-password" name="password" type="password" autocomplete="current-password" required>
+          <button class="button button-lime" type="submit">Sign in <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="owner-feedback" id="owner-feedback" role="status" aria-live="polite"></p>
+      </form>
+      <div class="owner-dashboard" id="owner-dashboard" hidden>
+        <div class="owner-dashboard-heading">
+          <div><span class="card-kicker">PRIVATE OWNER VIEW</span><h3>Membership registrations <span id="registration-count">0</span></h3></div>
+          <div class="owner-actions">
+            <button class="owner-refresh" id="owner-refresh" type="button">Refresh list</button>
+            <a class="button button-lime" href="/api/owner/export.csv">Download CSV <span aria-hidden="true">↓</span></a>
+            <button class="owner-logout" id="owner-logout" type="button">Sign out</button>
+          </div>
+        </div>
+        <p class="owner-dashboard-feedback" id="owner-dashboard-feedback" role="status" aria-live="polite"></p>
+        <div class="owner-table-wrap">
+          <table class="owner-table">
+            <thead><tr><th>NAME</th><th>EMAIL</th><th>PHONE</th><th>MEMBERSHIP</th><th>START DATE</th><th>REGISTERED</th></tr></thead>
+            <tbody id="registration-list"></tbody>
+          </table>
+          <p class="owner-empty" id="owner-empty" hidden>No registrations have been received yet.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="brand footer-brand" href="#home"><span class="brand-mark" aria-hidden="true">F<span>+</span></span><span>FORM <span class="brand-light">&amp; FOUNDRY</span></span></a>
+    <p>Show up. Put in the work. Come back stronger.</p>
+    <a href="#owner">OWNER ACCESS</a>
+    <a href="#home">BACK TO TOP ↑</a>
+  </footer>
+</body>
+</html>
